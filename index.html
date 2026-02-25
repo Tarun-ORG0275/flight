@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Comparison - Best Flight Deals</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> -->
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>FlightCompare</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#search" class="nav-link">Search Flights</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Compare & Book Best Flight Deals</h1>
+                <p class="hero-subtitle">Find the cheapest flights from IndiGo, Air India & SpiceJet in one place</p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>3 Airlines Comparison</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Live Availability</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>WhatsApp Booking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="search">
+        <div class="container">
+            <div class="search-card">
+                <h2 class="section-title">Search Flights</h2>
+                <form class="search-form" id="searchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from">
+                                <i class="fas fa-plane-departure"></i> From
+                            </label>
+                            <select id="from" required>
+                                <option value="">Select City</option>
+                                <option value="DEL">Delhi (DEL)</option>
+                                <option value="BOM">Mumbai (BOM)</option>
+                                <option value="BLR">Bangalore (BLR)</option>
+                                <option value="MAA">Chennai (MAA)</option>
+                                <option value="CCU">Kolkata (CCU)</option>
+                                <option value="HYD">Hyderabad (HYD)</option>
+                                <option value="GOI">Goa (GOI)</option>
+                                <option value="AMD">Ahmedabad (AMD)</option>
+                                <option value="PNQ">Pune (PNQ)</option>
+                                <option value="JAI">Jaipur (JAI)</option>
+                            </select>
+                        </div>
+                        <div class="swap-btn" id="swapBtn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="to">
+                                <i class="fas fa-plane-arrival"></i> To
+                            </label>
+                            <select id="to" required>
+                                <option value="">Select City</option>
+                                <option value="DEL">Delhi (DEL)</option>
+                                <option value="BOM">Mumbai (BOM)</option>
+                                <option value="BLR">Bangalore (BLR)</option>
+                                <option value="MAA">Chennai (MAA)</option>
+                                <option value="CCU">Kolkata (CCU)</option>
+                                <option value="HYD">Hyderabad (HYD)</option>
+                                <option value="GOI">Goa (GOI)</option>
+                                <option value="AMD">Ahmedabad (AMD)</option>
+                                <option value="PNQ">Pune (PNQ)</option>
+                                <option value="JAI">Jaipur (JAI)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">
+                                <i class="fas fa-calendar"></i> Departure Date
+                            </label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengers">
+                                <i class="fas fa-users"></i> Passengers
+                            </label>
+                            <select id="passengers" required>
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                                <option value="5">5 Passengers</option>
+                                <option value="6">6+ Passengers</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="class">
+                                <i class="fas fa-couch"></i> Class
+                            </label>
+                            <select id="class" required>
+                                <option value="economy">Economy</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i> Search Flights
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h2 class="section-title">Available Flights</h2>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-filter="all">All Airlines</button>
+                    <button class="filter-btn" data-filter="indigo">IndiGo</button>
+                    <button class="filter-btn" data-filter="airindia">Air India</button>
+                    <button class="filter-btn" data-filter="spicejet">SpiceJet</button>
+                </div>
+            </div>
+            
+            <div class="comparison-grid" id="flightResults">
+                <!-- Flight cards will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose FlightCompare?</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>Compare prices from 3 major airlines and get the best deals instantly</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Real-Time Updates</h3>
+                    <p>Live flight availability and pricing information updated in real-time</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp Booking</h3>
+                    <p>Book directly via WhatsApp for secure and convenient transactions</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe & Secure</h3>
+                    <p>Your data is protected with industry-standard security measures</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@flightcompare.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sun: 24/7 Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-plane-departure"></i>
+                        <span>FlightCompare</span>
+                    </div>
+                    <p>Your trusted platform for comparing and booking flights from India's top airlines.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#search">Search Flights</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Airlines</h4>
+                    <ul>
+                        <li><a href="#">IndiGo</a></li>
+                        <li><a href="#">Air India</a></li>
+                        <li><a href="#">SpiceJet</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FlightCompare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flight Details Modal -->
+    <div class="modal" id="flightModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
